@@ -2,6 +2,7 @@
   "name": "youtube-backend",
   "version": "1.0.0",
   "description": "chai and code tutorial",
+  "type": "commonjs",
   "keywords": [
     "backend",
     "javascript",
@@ -12,9 +13,11 @@
   ],
   "license": "ISC",
   "author": "ayush_chandra",
-  "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon src/index.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
   }
 }
