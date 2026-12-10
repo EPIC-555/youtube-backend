@@ -2,7 +2,7 @@
   "name": "youtube-backend",
   "version": "1.0.0",
   "description": "chai and code tutorial",
-  "type": "commonjs",
+  "type": "module",
   "keywords": [
     "backend",
     "javascript",
@@ -20,5 +20,10 @@
   "devDependencies": {
     "nodemon": "^3.1.11",
     "prettier": "^3.10.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
   }
 }
