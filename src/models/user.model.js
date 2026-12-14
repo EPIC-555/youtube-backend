@@ -36,7 +36,7 @@ watchHistory: [
 {
 type: Schema.Types.ObjectId,
 ref: "Video",
-},
+}, // Later, you can use Mongoose's populate() to retrieve the actual video documents instead of just their IDs.
 ],
 password: {
 type: String,
@@ -66,7 +66,7 @@ return await bcrypt.compare(password, this.password);
 
 // Method to generate access token
 userSchema.methods.generateAccessToken = function () {
-return jwt.sign(
+return jwt.sign( //jwt.sign(payload, secret, options);
 {
 _id: this._id,
 email: this.email,
@@ -94,3 +94,12 @@ expiresIn: process.env.REFRESH_TOKEN_EXPIRY,
 };
 
 export const User = mongoose.model("User", userSchema);
+
+// User registration (conceptual flow)
+// 1. Frontend sends username, email, password and avatar.
+// 2. Multer receives the avatar and saves it temporarily.
+// 3. Cloudinary uploads the avatar and returns its URL.
+// 4. The controller creates a User document.
+// 5. The pre-save hook hashes the password.
+// 6. Mongoose saves the user in MongoDB.
+// 7. ApiResponse sends the successful response.
