@@ -51,12 +51,11 @@ timestamps: true,
 }
 );
 
-// Pre-save hook to encrypt password
-userSchema.pre("save", async function (next) {
-if (!this.isModified("password")) return next();
+// Pre-save hook to encrypt password (Mongoose 9 passes no `next` to async hooks)
+userSchema.pre("save", async function () {
+if (!this.isModified("password")) return;
 
 this.password = await bcrypt.hash(this.password, 10);
-next();
 });
 
 // Custom method to compare passwords
