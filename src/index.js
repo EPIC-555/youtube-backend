@@ -1,8 +1,7 @@
+import "dotenv/config"; // must be first so env vars exist before cloudinary.js runs
 import mongoose from "mongoose";
 import { DB_NAME } from "./constants.js";
 import { app } from "./app.js";
-import dotenv from "dotenv";
-dotenv.config();
 
 import connectDB from "./db/index.js";
 

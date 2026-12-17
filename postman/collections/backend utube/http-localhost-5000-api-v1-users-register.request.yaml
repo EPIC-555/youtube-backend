@@ -1,0 +1,41 @@
+$kind: http-request
+name: http://localhost:5000/api/v1/users/register
+description: ""
+url: "{{server}}users/register"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: fullName
+      value: ayush
+      description: ""
+      disabled: false
+    - type: text
+      key: email
+      value: abc@123.com
+      description: ""
+      disabled: false
+    - type: text
+      key: username
+      value: user1
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: "123456789"
+      description: ""
+      disabled: false
+    - type: file
+      key: avatar
+      src:
+        - /C:/Users/ayush/OneDrive/Pictures/images.jpg
+      description: ""
+      disabled: false
+    - type: file
+      key: coverImage
+      src:
+        - /C:/Users/ayush/OneDrive/Pictures/Saved Pictures/photo_2025-10-25_00-45-07.jpg
+      description: ""
+      disabled: false
+order: 1000
